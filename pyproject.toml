@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["skilldex"]
+
+[project]
+name = "skilldex"
+version = "0.1.0"
+description = "Telegram catalog of agent skills and prompts with a Mercury-powered RAG assistant"
+requires-python = ">=3.11"
+dependencies = [
+    "aiogram>=3.22,<4",
+    "aiohttp>=3.12,<4",
+    "PyYAML>=6.0,<7",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+]
+
+[project.scripts]
+skilldex = "skilldex.cli:main"
+skilldex-bot = "skilldex.bot:main"
+skilldex-api = "skilldex.api:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<10",
+    "pytest-asyncio>=0.25,<2",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

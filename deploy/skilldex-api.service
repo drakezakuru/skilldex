@@ -1,0 +1,15 @@
+[Unit]
+Description=Skillser catalog API (FastAPI)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=skilldex
+WorkingDirectory=/opt/skilldex
+ExecStart=/opt/skilldex/.venv/bin/skilldex-api
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
