@@ -14,3 +14,5 @@ data/tmp/
 
 *.egg-info/
 data/jailbreaks/
+
+uv.lock
